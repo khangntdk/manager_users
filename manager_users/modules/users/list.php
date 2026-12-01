@@ -1,5 +1,79 @@
+<?php
+    if (! defined('_CODE')) {
+    die('Access dennied...');
+    }
+
+    $data = [
+    'pageTitle' => 'Danh sách người dùng',
+    ];
+    layouts('header', $data);
+
+    //kiểm tra trạng thái đăng nhập
+    if (! isLogin()) {
+    redirect('?module=auth&action=login');
+    }
+
+    //truy vấn vào bảng users
+    $listUsers = getRaw("SELECT * FROM users ORDER BY update_at ");
+
+?>
+
+<div class="containe">
+    <hr>
+    <h2>Quản lý người dùng</h2>
+    <p>
+        <a class="btn btn-success btn-sm" href="">Thêm người dùng <i class="fa-solid fa-plus"></i></a>
+    </p>
+    <table class="table table-bordered">
+        <thead>
+            <th>STT</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            <th>Trạng thái</th>
+            <th width="5%">Sửa</th>
+            <th width="5%">Xóa</th>
+
+        </thead>
+        <tbody>
+            <?php
+                if (! empty($listUsers)):
+                    $count = 0; //stt
+                    foreach ($listUsers as $item):
+                        $count++;
+
+            ?>
+            <tr>
+                <td><?php echo $count; ?></td>
+                <td><?php echo $item['fullname']; ?></td>
+                <td><?php echo $item['email']; ?></td>
+                <td><?php echo $item['phone']; ?></td>
+                <td><?php echo $item['status'] == 1 ? '<button class="btn btn-sm btn-success">Đã kích hoạt</button>' : '<button class="btn btn-sm btn-success">Chưa kích hoạt</button>'; ?>
+                </td>
+                <td><a href="" class="btn btn-warning btn-sm"><i class="fa-solid fa-pen-to-square"></i></a></td>
+                <td><a href="" onclick="return confirm('Bạn có chắc chắn muốn xóa?')" class="btn btn-danger btn-sm"><i
+                            class="fa-solid fa-trash"></i></a></td>
+
+            </tr>
+            <?php
+                endforeach;
+                else:
+
+            ?>
+            <tr>
+                <td colspan="7">
+                    <div class="alert alert-danger text-center">Không có người dùng nào!!</div>
+                </td>
+            </tr>
+            <?php
+                endif;
+            ?>
+
+        </tbody>
+    </table>
+</div>
 
 <?php
-if(!defined('_CODE')){
-    die('Access dennied...');
-}
+    layouts('footer');
+
+?>

@@ -106,7 +106,9 @@
         redirect('?module=auth&action=register');
     }
     }
-
+    $data = [
+    'pageTitle' => 'Đăng ký tài khoản',
+    ];
     layouts('header-login', $data);
 
     $smg      = getFlashData('smg');
@@ -145,10 +147,9 @@
             </div>
             <div class="form-group mg-form">
                 <label for="">Số điện thoại</label>
-                <input name="phone" type="text" class="form-control" placeholder="Nhập số điện thoại"
-                    value="<?php
-                           echo old('phone', $old);
-                           ?>">
+                <input name="phone" type="text" class="form-control" placeholder="Nhập số điện thoại" value="<?php
+                                                                                                                      echo old('phone', $old);
+                                                                                                                      ?>">
                 <?php
                     echo form_error('phone', '<span class="error">', '</span>', $errors);
                 ?>
