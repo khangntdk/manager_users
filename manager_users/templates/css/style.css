@@ -4,12 +4,17 @@
     margin: 10px;
 }
 
-.mg-btn {
+.mg-btn.btn-user {
     margin-top: 20px;
-    width: 15% !important;
+    width: 15%;
 }
 
-.error{
+.mg-btn {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.error {
     color: red;
     font-size: 90%;
     font-style: italic;

@@ -16,7 +16,3 @@
 </head>
 
 <body>
-
-</body>
-
-</html>
