@@ -173,8 +173,8 @@
             </div>
 
 
-            <button type="submit" class="mg-btn mg-form btn btn-primary btn-block">Thêm người dùng</button>
-            <a class="mg-btn mg-form btn btn-success btn-block" href="?module=users&action=list">Quay lại</a>
+            <button type="submit" class="btn-user mg-btn mg-form btn btn-primary btn-block">Thêm người dùng</button>
+            <a class="btn-user mg-btn mg-form btn btn-success btn-block" href="?module=users&action=list">Quay lại</a>
             <hr>
         </form>
     </div>
