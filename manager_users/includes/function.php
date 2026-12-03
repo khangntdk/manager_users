@@ -175,11 +175,13 @@ function redirect($path = 'index.php')
 }
 
 //hàm thông báo lỗi
-function form_error($fileName, $beforeHTML = '', $afterHTML = '', $errors)
+// Hàm thông báo lỗi
+function form_error($fileName, $errors, $beforeHTML = '', $afterHTML = '')
 {
-    return (! empty($errors[$fileName])) ? '<span class="error">' . reset($errors[$fileName]) . '</span>' : null;
+    return (!empty($errors[$fileName]))
+        ? $beforeHTML . '<span class="error">' . reset($errors[$fileName]) . '</span>' . $afterHTML
+        : null;
 }
-
 //hàm hiển thị dữ liệu cũ
 function old($fileName, $oldData, $default = null)
 {
